@@ -1,0 +1,1582 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Federico Magallanes — Automatización WhatsApp y Meta Ads para negocios de Salta. Resultados medibles en 60 días.">
+  <title>Federico Magallanes — Automatización & Meta Ads · Salta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+/* ════════════════════════════════════════════════
+   VARIABLES
+════════════════════════════════════════════════ */
+:root {
+  --ivory:      #F5F0E6;
+  --ivory-soft: #EDE7D9;
+  --ivory-card: #FAF7F2;
+  --ink:        #1A1208;
+  --ink-mid:    #3D2E1C;
+  --ink-muted:  #7A6A54;
+  --brown:      #8C6239;
+  --brown-lt:   #B88A5A;
+  --brown-bg:   #F0E4CF;
+  --sand:       #D4B896;
+  --wa:         #25D366;
+  --wa-dk:      #1DA851;
+  --ease:       cubic-bezier(.22,.68,0,1.2);
+  --ease-smooth:cubic-bezier(.25,.8,.25,1);
+  --r:          18px;
+  --r-sm:       10px;
+}
+
+/* ════════════════════════════════════════════════
+   BASE
+════════════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Poppins',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,select,textarea{font-family:inherit}
+
+/* ════════════════════════════════════════════════
+   PROGRESS BAR
+════════════════════════════════════════════════ */
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--brown);z-index:9999;transition:width .1s linear}
+
+/* ════════════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════════════ */
+@keyframes rise      {from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes rise-left {from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@keyframes rise-right{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes scaleIn   {from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes float-a   {0%,100%{transform:translateY(0) rotate(0deg)}40%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes float-b   {0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin-slow {to{transform:rotate(360deg)}}
+@keyframes wa-pulse  {0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@keyframes marquee   {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shimmer   {0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes blink     {0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes reveal-clip{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes img-border-spin{to{--a:360deg}}
+
+/* Reveal classes */
+.rv    {opacity:0;transform:translateY(36px);transition:opacity .7s var(--ease-smooth),transform .7s var(--ease-smooth)}
+.rv-l  {opacity:0;transform:translateX(-36px);transition:opacity .7s var(--ease-smooth),transform .7s var(--ease-smooth)}
+.rv-r  {opacity:0;transform:translateX(36px);transition:opacity .7s var(--ease-smooth),transform .7s var(--ease-smooth)}
+.rv-s  {opacity:0;transform:scale(.92);transition:opacity .6s var(--ease-smooth),transform .6s var(--ease-smooth)}
+.visible{opacity:1!important;transform:none!important}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+/* ════════════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════════════ */
+.wrap{max-width:1220px;margin:0 auto;padding:0 32px}
+.sec-tag{
+  display:inline-block;font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--brown);
+  border-bottom:2px solid var(--brown);
+  padding-bottom:3px;margin-bottom:20px;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,4.5vw,58px);
+  font-weight:800;line-height:1.08;letter-spacing:-1.5px;
+  color:var(--ink);
+}
+.sec-title em{font-style:italic;color:var(--brown)}
+.sec-sub{font-size:17px;color:var(--ink-muted);line-height:1.8;max-width:540px}
+.sec-head{text-align:center;margin-bottom:72px}
+.sec-head .sec-sub{margin:16px auto 0}
+
+/* ════════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-weight:600;font-size:15px;padding:14px 28px;
+  border-radius:100px;cursor:pointer;border:none;
+  transition:all .3s var(--ease-smooth);position:relative;overflow:hidden;
+}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:var(--ink-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,18,8,.22)}
+.btn-brown{background:var(--brown);color:#fff}
+.btn-brown:hover{background:var(--ink-mid);transform:translateY(-2px);box-shadow:0 10px 28px rgba(140,98,57,.32)}
+.btn-wa{background:var(--wa);color:#fff;animation:wa-pulse 2.5s infinite}
+.btn-wa:hover{background:var(--wa-dk);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--sand)}
+.btn-ghost:hover{border-color:var(--brown);color:var(--brown);transform:translateY(-2px)}
+
+/* WhatsApp SVG (inline, no emoji) */
+.wa-icon{width:18px;height:18px;fill:currentColor;flex-shrink:0}
+
+/* ════════════════════════════════════════════════
+   FLOATING WHATSAPP
+════════════════════════════════════════════════ */
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:997;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa-float-tip{
+  background:var(--ink);color:var(--ivory);
+  font-size:13px;font-weight:600;padding:8px 16px;border-radius:100px;
+  white-space:nowrap;box-shadow:0 4px 20px rgba(26,18,8,.18);
+  opacity:0;transform:translateX(8px);transition:all .3s var(--ease-smooth);
+}
+.wa-float:hover .wa-float-tip{opacity:1;transform:none}
+.wa-float-btn{
+  width:60px;height:60px;background:var(--wa);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,.38);cursor:pointer;
+  transition:all .3s var(--ease-smooth);animation:wa-pulse 2.5s infinite;
+}
+.wa-float-btn:hover{background:var(--wa-dk);transform:scale(1.1)}
+.wa-float-btn svg{width:28px;height:28px;fill:#fff}
+
+/* ════════════════════════════════════════════════
+   MOBILE MENU
+════════════════════════════════════════════════ */
+.mob-menu{
+  display:none;position:fixed;inset:0;background:var(--ivory);
+  z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:36px;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--ink);transition:color .3s}
+.mob-menu a:hover{color:var(--brown)}
+.mob-close{position:absolute;top:28px;right:28px;font-size:28px;background:none;border:none;cursor:pointer;color:var(--ink);line-height:1;font-family:'Poppins',sans-serif}
+
+/* ════════════════════════════════════════════════
+   HEADER
+════════════════════════════════════════════════ */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,240,230,.9);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid transparent;
+  transition:all .4s var(--ease-smooth);
+}
+.header.on{border-bottom-color:var(--ivory-soft);box-shadow:0 2px 16px rgba(26,18,8,.07)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav-brand{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:800;color:var(--ink);
+  letter-spacing:-.5px;
+}
+.nav-brand span{color:var(--brown);font-style:italic}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--ink-muted);
+  transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-2px;left:0;right:0;height:1.5px;
+  background:var(--brown);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s var(--ease-smooth);
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  background:var(--ink);color:var(--ivory)!important;
+  padding:10px 22px;border-radius:100px;font-weight:600!important;
+  font-size:13px!important;transition:all .3s!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:var(--brown)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--ink);border-radius:2px;transition:all .3s}
+
+/* ════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════ */
+.hero{
+  background:var(--ink);
+  padding:100px 0 80px;
+  position:relative;overflow:hidden;
+}
+
+/* Decorative rings */
+.hero-ring{
+  position:absolute;border-radius:50%;pointer-events:none;border:1px solid rgba(212,184,150,.12);
+}
+.hero-ring-1{width:600px;height:600px;top:-200px;right:-150px;animation:spin-slow 30s linear infinite}
+.hero-ring-2{width:400px;height:400px;top:-100px;right:-50px;animation:spin-slow 20s linear infinite reverse}
+.hero-ring-3{width:200px;height:200px;bottom:60px;left:80px;animation:spin-slow 15s linear infinite}
+
+.hero-inner{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:center;position:relative;z-index:2;
+}
+
+/* Left — text */
+.hero-live{
+  display:inline-flex;align-items:center;gap:10px;
+  color:rgba(245,240,230,.5);font-size:13px;font-weight:500;margin-bottom:28px;
+}
+.hero-live-dot{
+  width:8px;height:8px;background:var(--wa);border-radius:50%;
+  animation:blink 1.5s infinite;
+}
+
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,7vw,84px);
+  font-weight:800;line-height:1;letter-spacing:-3px;
+  color:#fff;margin-bottom:12px;
+}
+.hero-name em{font-style:italic;color:var(--brown-lt)}
+
+.hero-role{
+  font-size:clamp(16px,2vw,20px);font-weight:300;
+  color:rgba(245,240,230,.55);margin-bottom:40px;letter-spacing:.5px;
+}
+
+.hero-desc{
+  font-size:17px;color:rgba(245,240,230,.7);line-height:1.85;
+  max-width:500px;margin-bottom:44px;
+}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:56px}
+
+/* Inline profile badge */
+.hero-founder{
+  display:flex;align-items:center;gap:14px;
+  padding-top:28px;border-top:1px solid rgba(245,240,230,.1);
+}
+.hero-founder-photo{
+  width:48px;height:48px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--brown);flex-shrink:0;
+}
+.hero-founder-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.hero-founder-text{font-size:13px;color:rgba(245,240,230,.5)}
+.hero-founder-text strong{color:rgba(245,240,230,.85);display:block;font-size:14px}
+
+/* Right — photo */
+.hero-photo-col{display:flex;justify-content:center;align-items:center;position:relative}
+
+.hero-frame{
+  position:relative;width:420px;
+}
+
+/* Main photo */
+.hero-main-photo{
+  width:100%;aspect-ratio:4/5;border-radius:24px 24px 120px 24px;
+  overflow:hidden;border:3px solid rgba(212,184,150,.25);
+  position:relative;
+  box-shadow:0 24px 72px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .5s var(--ease-smooth);
+}
+.hero-main-photo:hover{transform:scale(1.02) rotate(.5deg)}
+.hero-main-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  transition:transform .6s var(--ease-smooth);
+}
+.hero-main-photo:hover img{transform:scale(1.05)}
+
+/* Photo overlay gradient */
+.hero-main-photo::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,18,8,.5) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+/* Floating stat cards */
+.hero-stat{
+  position:absolute;
+  background:rgba(245,240,230,.08);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(212,184,150,.18);
+  border-radius:var(--r-sm);padding:14px 20px;
+  color:#fff;
+}
+.hero-stat-1{bottom:40px;left:-56px;animation:float-b 4s ease-in-out infinite}
+.hero-stat-2{top:48px;right:-48px;animation:float-b 5s ease-in-out infinite 1.8s}
+.hs-val{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;line-height:1;color:var(--brown-lt)}
+.hs-lbl{font-size:11px;color:rgba(245,240,230,.5);margin-top:3px;font-weight:500}
+
+/* ════════════════════════════════════════════════
+   MARQUEE
+════════════════════════════════════════════════ */
+.marquee-wrap{padding:20px 0;background:var(--brown);overflow:hidden}
+.marquee-track{display:flex;gap:56px;width:max-content;animation:marquee 22s linear infinite}
+.m-item{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);white-space:nowrap}
+.m-sep{color:rgba(255,255,255,.3);margin:0 4px}
+
+/* ════════════════════════════════════════════════
+   WHAT I DO — editorial list
+════════════════════════════════════════════════ */
+.what{padding:110px 0}
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.what-lead .sec-tag{margin-bottom:20px}
+.what-lead .sec-title{margin-bottom:20px}
+.what-lead p{color:var(--ink-muted);font-size:17px;line-height:1.8;margin-bottom:36px}
+.what-checks{display:flex;flex-direction:column;gap:12px;margin-bottom:44px}
+.what-check{
+  display:flex;align-items:flex-start;gap:14px;
+  font-size:15px;font-weight:500;color:var(--ink);
+  padding:16px 20px;background:var(--ivory-card);
+  border:1px solid var(--ivory-soft);border-radius:var(--r-sm);
+  transition:all .3s var(--ease-smooth);cursor:default;
+}
+.what-check:hover{border-color:var(--sand);transform:translateX(6px);box-shadow:0 4px 16px rgba(26,18,8,.07)}
+.what-check-num{
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+  color:var(--brown);flex-shrink:0;width:28px;
+}
+.what-checks-text strong{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
+.what-checks-text span{font-size:13px;color:var(--ink-muted)}
+
+/* Pain side */
+.what-pain{display:flex;flex-direction:column;gap:14px}
+.pain-card{
+  background:var(--ivory-card);border:1px solid var(--ivory-soft);
+  border-radius:var(--r);padding:24px 28px;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:all .35s var(--ease-smooth);cursor:default;
+}
+.pain-card:hover{border-color:var(--sand);transform:translateX(4px);box-shadow:0 6px 24px rgba(26,18,8,.08)}
+.pain-bar{width:3px;min-height:40px;background:var(--brown-bg);border-radius:2px;flex-shrink:0;transition:background .3s}
+.pain-card:hover .pain-bar{background:var(--brown)}
+.pain-card strong{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.pain-card span{font-size:13px;color:var(--ink-muted)}
+
+/* ════════════════════════════════════════════════
+   SERVICES — dark section
+════════════════════════════════════════════════ */
+.services{padding:110px 0;background:var(--ink)}
+.services .sec-tag{color:var(--brown-lt);border-color:var(--brown-lt)}
+.services .sec-title{color:#fff}
+.services .sec-sub{color:rgba(245,240,230,.55)}
+.serv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:0;background:rgba(245,240,230,.06);border:1px solid rgba(245,240,230,.06);border-radius:var(--r);overflow:hidden}
+.serv-card{
+  background:var(--ink);padding:44px 40px;
+  border-right:1px solid rgba(245,240,230,.06);
+  border-bottom:1px solid rgba(245,240,230,.06);
+  transition:background .3s var(--ease-smooth);position:relative;overflow:hidden;
+}
+.serv-card:hover{background:rgba(245,240,230,.04)}
+.serv-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--brown),var(--brown-lt));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-smooth);
+}
+.serv-card:hover::before{transform:scaleX(1)}
+.serv-num{
+  font-family:'Playfair Display',serif;font-size:48px;font-weight:800;
+  color:rgba(245,240,230,.06);line-height:1;margin-bottom:20px;letter-spacing:-2px;
+}
+.serv-card h3{
+  font-family:'Playfair Display',serif;font-size:21px;font-weight:700;
+  color:#fff;margin-bottom:12px;
+}
+.serv-card p{font-size:14px;color:rgba(245,240,230,.55);line-height:1.75;margin-bottom:24px}
+.serv-pills{display:flex;flex-wrap:wrap;gap:6px}
+.serv-pill{
+  background:rgba(245,240,230,.05);border:1px solid rgba(245,240,230,.1);
+  color:rgba(245,240,230,.45);font-size:11px;font-weight:600;
+  padding:4px 12px;border-radius:100px;
+}
+
+/* ════════════════════════════════════════════════
+   NÚMEROS — bold band
+════════════════════════════════════════════════ */
+.nums{padding:0;background:var(--brown-bg);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.nums-inner{display:grid;grid-template-columns:repeat(4,1fr)}
+.num-item{
+  padding:56px 32px;text-align:center;
+  border-right:1px solid var(--sand);
+  transition:background .3s;
+}
+.num-item:last-child{border-right:none}
+.num-item:hover{background:rgba(140,98,57,.08)}
+.num-val{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,5.5vw,72px);font-weight:800;
+  color:var(--brown);line-height:1;letter-spacing:-3px;margin-bottom:10px;
+}
+.num-lbl{font-size:13px;color:var(--ink-muted);font-weight:500;line-height:1.5}
+
+/* ════════════════════════════════════════════════
+   PORTFOLIO
+════════════════════════════════════════════════ */
+.portfolio{padding:110px 0}
+
+/* Featured card (Distico) */
+.port-featured{
+  display:grid;grid-template-columns:1.4fr 1fr;
+  gap:0;background:var(--ivory-card);border:1px solid var(--ivory-soft);
+  border-radius:var(--r);overflow:hidden;margin-bottom:20px;
+  box-shadow:0 4px 32px rgba(26,18,8,.07);
+  transition:box-shadow .4s var(--ease-smooth),transform .4s var(--ease-smooth);
+}
+.port-featured:hover{box-shadow:0 12px 56px rgba(26,18,8,.13);transform:translateY(-4px)}
+
+.port-feat-img{
+  height:360px;overflow:hidden;position:relative;background:var(--ivory-soft);
+}
+.port-feat-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s var(--ease-smooth);
+}
+.port-featured:hover .port-feat-img img{transform:scale(1.06)}
+.port-feat-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 60%,rgba(250,247,242,.95));
+  pointer-events:none;
+}
+
+.port-feat-body{
+  padding:48px 40px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.port-tag{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--brown);
+  background:var(--brown-bg);border:1px solid var(--sand);
+  padding:4px 12px;border-radius:100px;margin-bottom:16px;width:fit-content;
+}
+.port-feat-body h2{
+  font-family:'Playfair Display',serif;font-size:28px;font-weight:800;
+  color:var(--ink);margin-bottom:12px;line-height:1.2;
+}
+.port-feat-body p{font-size:14px;color:var(--ink-muted);line-height:1.75;margin-bottom:28px}
+.port-metrics{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.port-metric{
+  display:flex;align-items:center;gap:12px;
+  background:var(--ivory);border:1px solid var(--ivory-soft);
+  border-radius:var(--r-sm);padding:12px 16px;
+}
+.port-metric-val{
+  font-family:'Playfair Display',serif;font-size:22px;font-weight:800;
+  color:var(--brown);line-height:1;min-width:56px;
+}
+.port-metric-lbl{font-size:12px;color:var(--ink-muted)}
+
+/* Grid cards */
+.port-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.port-card{
+  background:var(--ivory-card);border:1px solid var(--ivory-soft);
+  border-radius:var(--r);overflow:hidden;
+  box-shadow:0 2px 12px rgba(26,18,8,.05);
+  transition:all .4s var(--ease-smooth);
+}
+.port-card:hover{transform:translateY(-6px) rotate(.5deg);box-shadow:0 16px 48px rgba(26,18,8,.13);border-color:var(--sand)}
+
+.port-img{
+  height:200px;overflow:hidden;position:relative;background:var(--ivory-soft);
+}
+.port-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s var(--ease-smooth);filter:brightness(.97);
+}
+.port-card:hover .port-img img{transform:scale(1.08);filter:brightness(1)}
+
+/* Overlay that reveals on hover */
+.port-overlay{
+  position:absolute;inset:0;
+  background:rgba(26,18,8,.45);
+  display:flex;align-items:flex-end;padding:16px;
+  opacity:0;transition:opacity .4s var(--ease-smooth);
+}
+.port-card:hover .port-overlay{opacity:1}
+.port-overlay-label{
+  color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;border:1px solid rgba(255,255,255,.35);
+  padding:6px 14px;border-radius:100px;
+}
+
+/* No-image fallback — stylized, no emoji */
+.port-img-text{
+  position:absolute;inset:0;display:none;
+  align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--ivory-soft),var(--brown-bg));
+}
+.port-img-text span{
+  font-family:'Playfair Display',serif;font-size:48px;font-weight:800;
+  color:var(--brown-bg);letter-spacing:-2px;opacity:.6;
+  border:3px solid var(--sand);padding:12px 20px;border-radius:var(--r-sm);
+}
+
+.port-body{padding:20px}
+.port-body h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);margin:8px 0 6px}
+.port-body p{font-size:12px;color:var(--ink-muted);line-height:1.65;margin-bottom:10px}
+.port-result{font-size:12px;font-weight:600;color:var(--brown);display:flex;align-items:center;gap:6px}
+.port-result::before{content:'↑';font-size:14px}
+
+/* ════════════════════════════════════════════════
+   ABOUT STRIP
+════════════════════════════════════════════════ */
+.about{padding:80px 0;background:var(--ivory-soft);border-top:1px solid var(--sand)}
+.about-inner{display:grid;grid-template-columns:260px 1fr;gap:72px;align-items:center}
+.about-photo{
+  width:260px;height:320px;
+  border-radius:120px 120px 32px 32px;
+  overflow:hidden;
+  border:4px solid var(--ivory-card);
+  box-shadow:0 12px 48px rgba(26,18,8,.14);
+  position:relative;
+  transition:transform .5s var(--ease-smooth);
+}
+.about-photo:hover{transform:scale(1.02) rotate(.5deg)}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+/* Decorative ring around photo */
+.about-photo-wrap{position:relative;width:260px}
+.about-photo-ring{
+  position:absolute;
+  top:-12px;left:-12px;right:-12px;bottom:-12px;
+  border-radius:130px 130px 38px 38px;
+  border:2px dashed var(--sand);
+  animation:spin-slow 20s linear infinite;
+  pointer-events:none;
+}
+
+.about-text .sec-tag{margin-bottom:16px}
+.about-text .sec-title{margin-bottom:16px}
+.about-text p{font-size:17px;color:var(--ink-muted);line-height:1.85;margin-bottom:12px}
+.about-text p strong{color:var(--ink)}
+.about-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.about-badge{
+  font-size:12px;font-weight:600;color:var(--ink-mid);
+  background:var(--ivory-card);border:1px solid var(--ivory-soft);
+  padding:7px 16px;border-radius:100px;
+}
+
+/* ════════════════════════════════════════════════
+   TESTIMONIAL — brown bg
+════════════════════════════════════════════════ */
+.testi{padding:0;background:var(--brown);overflow:hidden}
+.testi-inner{display:grid;grid-template-columns:1fr 1fr;min-height:420px}
+.testi-photo{position:relative;overflow:hidden}
+.testi-photo img{width:100%;height:100%;object-fit:cover;object-position:top;filter:sepia(25%) brightness(.82)}
+.testi-photo-veil{position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,var(--brown))}
+.testi-content{padding:72px 52px 72px 36px;display:flex;flex-direction:column;justify-content:center}
+.testi-quote{
+  font-family:'Playfair Display',serif;font-size:68px;line-height:.5;
+  color:rgba(255,255,255,.2);margin-bottom:16px;
+}
+.testi-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(19px,2.2vw,26px);font-weight:600;
+  color:#fff;line-height:1.55;font-style:italic;margin-bottom:28px;
+}
+.testi-author strong{display:block;font-size:15px;font-weight:700;color:#fff}
+.testi-author span{font-size:13px;color:rgba(255,255,255,.6)}
+.testi-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-top:20px;width:fit-content;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.85);font-size:12px;font-weight:700;
+  padding:7px 16px;border-radius:100px;
+}
+
+/* ════════════════════════════════════════════════
+   PROCESO
+════════════════════════════════════════════════ */
+.proceso{padding:110px 0;background:var(--ink)}
+.proceso .sec-tag{color:var(--brown-lt);border-color:var(--brown-lt)}
+.proceso .sec-title{color:#fff}
+.proceso-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  background:rgba(245,240,230,.05);border:1px solid rgba(245,240,230,.05);
+  border-radius:var(--r);overflow:hidden;margin-top:64px;
+}
+.paso{
+  padding:44px 32px;
+  border-right:1px solid rgba(245,240,230,.06);
+  transition:background .3s var(--ease-smooth);cursor:default;
+}
+.paso:last-child{border-right:none}
+.paso:hover{background:rgba(245,240,230,.04)}
+.paso-n{
+  font-family:'Playfair Display',serif;font-size:52px;font-weight:800;
+  color:rgba(245,240,230,.07);line-height:1;margin-bottom:20px;letter-spacing:-2px;
+}
+.paso h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:10px}
+.paso p{font-size:13px;color:rgba(245,240,230,.5);line-height:1.75}
+
+/* ════════════════════════════════════════════════
+   FORMULARIO
+════════════════════════════════════════════════ */
+.form-sec{padding:110px 0;background:var(--ivory-soft)}
+.form-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.form-info .sec-tag{margin-bottom:18px}
+.form-info .sec-title{margin-bottom:18px}
+.form-info>p{font-size:17px;color:var(--ink-muted);line-height:1.8;margin-bottom:36px}
+.form-benefits{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.form-benefit{
+  display:flex;align-items:center;gap:14px;
+  background:var(--ivory-card);border:1px solid var(--ivory-soft);
+  border-left:3px solid var(--brown);
+  padding:16px 20px;border-radius:var(--r-sm);font-size:14px;font-weight:500;
+  transition:all .3s var(--ease-smooth);
+}
+.form-benefit:hover{border-left-color:var(--ink);transform:translateX(4px)}
+.form-wa-line{font-size:14px;color:var(--ink-muted);display:flex;align-items:center;gap:10px}
+.form-wa-lnk{color:var(--wa);font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.form-wa-lnk:hover{text-decoration:underline}
+
+.form-card{
+  background:#fff;border-radius:24px;padding:52px;
+  border:1px solid var(--ivory-soft);
+  box-shadow:0 8px 48px rgba(26,18,8,.09);
+}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.fg label{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:.5px;text-transform:uppercase}
+.fg label .req{color:var(--brown)}
+.fc{
+  width:100%;padding:14px 16px;
+  border:1.5px solid var(--ivory-soft);border-radius:var(--r-sm);
+  font-size:15px;color:var(--ink);background:var(--ivory);
+  outline:none;appearance:none;
+  transition:all .3s var(--ease-smooth);
+}
+.fc:focus{border-color:var(--brown);box-shadow:0 0 0 4px rgba(140,98,57,.1);background:#fff}
+.fc::placeholder{color:#C0B5A8}
+textarea.fc{resize:vertical;min-height:96px}
+.sub-btn{
+  width:100%;padding:17px;
+  background:var(--ink);color:var(--ivory);
+  font-size:15px;font-weight:700;
+  border:none;border-radius:100px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .3s var(--ease-smooth);
+  position:relative;overflow:hidden;
+}
+.sub-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  background-size:300% auto;opacity:0;
+}
+.sub-btn:hover:not(:disabled){background:var(--brown);transform:translateY(-2px);box-shadow:0 10px 32px rgba(140,98,57,.3)}
+.sub-btn:hover::after{opacity:1;animation:shimmer 1.8s linear infinite}
+.sub-btn:disabled{opacity:.65;cursor:not-allowed}
+.form-note{text-align:center;font-size:12px;color:var(--ink-muted);margin-top:14px}
+.form-status{display:none;padding:16px 20px;border-radius:var(--r-sm);font-size:14px;font-weight:500;text-align:center;margin-top:14px}
+.form-status.success{display:block;background:rgba(140,98,57,.08);color:var(--brown);border:1px solid rgba(140,98,57,.2)}
+.form-status.error{display:block;background:rgba(200,50,50,.07);color:#B02020;border:1px solid rgba(200,50,50,.18)}
+.form-status.loading{display:block;background:var(--ivory);color:var(--ink-muted);border:1px solid var(--ivory-soft)}
+
+/* ════════════════════════════════════════════════
+   FAQ
+════════════════════════════════════════════════ */
+.faq{padding:110px 0}
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{
+  background:var(--ivory-card);border:1px solid var(--ivory-soft);
+  border-radius:var(--r-sm);overflow:hidden;
+  transition:border-color .3s;
+}
+.faq-item.open{border-color:var(--sand)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:22px 26px;background:none;border:none;cursor:pointer;
+  text-align:left;font-size:16px;font-weight:600;color:var(--ink);gap:16px;
+  transition:color .3s;
+}
+.faq-q:hover{color:var(--brown)}
+.faq-icon{
+  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--sand);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  font-size:14px;color:var(--ink-muted);line-height:1;
+  transition:all .35s var(--ease-smooth);font-family:monospace;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--brown);border-color:var(--brown);color:#fff}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-smooth)}
+.faq-ans p{padding:0 26px 22px;font-size:15px;color:var(--ink-muted);line-height:1.8}
+
+/* ════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════ */
+.footer{background:var(--ink);padding:68px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.f-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:14px}
+.f-logo em{font-style:italic;color:var(--brown-lt)}
+.f-desc{font-size:14px;color:rgba(245,240,230,.45);line-height:1.75;max-width:280px;margin-bottom:28px}
+.f-socials{display:flex;gap:10px}
+.f-social{
+  height:36px;padding:0 14px;border-radius:100px;
+  background:rgba(245,240,230,.06);
+  font-size:12px;font-weight:600;color:rgba(245,240,230,.45);
+  display:flex;align-items:center;
+  transition:all .3s var(--ease-smooth);
+}
+.f-social:hover{background:var(--brown);color:#fff}
+.f-col h4{color:rgba(245,240,230,.4);font-size:11px;font-weight:700;margin-bottom:18px;letter-spacing:2px;text-transform:uppercase}
+.f-col ul{display:flex;flex-direction:column;gap:10px}
+.f-col ul a{font-size:14px;color:rgba(245,240,230,.45);transition:color .3s}
+.f-col ul a:hover{color:#fff}
+.f-bottom{border-top:1px solid rgba(245,240,230,.07);padding-top:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.f-bottom p{font-size:13px;color:rgba(245,240,230,.3)}
+.f-bottom a{color:var(--brown-lt)}
+
+/* ════════════════════════════════════════════════
+   SPINNER
+════════════════════════════════════════════════ */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:17px;height:17px;border:2px solid rgba(245,240,230,.25);border-top-color:var(--ivory);border-radius:50%;animation:spin .7s linear infinite}
+
+/* ════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════ */
+@media(max-width:1100px){
+  .port-grid{grid-template-columns:repeat(2,1fr)}
+  .nums-inner{grid-template-columns:repeat(2,1fr)}
+  .nums-inner .num-item:nth-child(2){border-right:none}
+  .nums-inner .num-item:nth-child(3){border-top:1px solid var(--sand)}
+  .nums-inner .num-item:nth-child(4){border-top:1px solid var(--sand);border-right:none}
+}
+@media(max-width:960px){
+  .hero-inner,.what-grid,.form-wrap,.about-inner,.testi-inner{grid-template-columns:1fr}
+  .hero-photo-col{display:none}
+  .hero-main-photo .hero-stat{display:none}
+  .serv-grid{grid-template-columns:1fr}
+  .proceso-steps{grid-template-columns:1fr 1fr}
+  .paso{border-bottom:1px solid rgba(245,240,230,.06);border-right:none}
+  .paso:nth-child(odd){border-right:1px solid rgba(245,240,230,.06)}
+  .port-featured{grid-template-columns:1fr}
+  .port-feat-img{height:260px}
+  .testi-photo{display:none}
+  .testi-content{padding:60px 40px}
+  .about-inner{grid-template-columns:1fr}
+  .about-photo-wrap{width:180px;margin:0 auto 36px}
+  .about-photo{width:180px;height:220px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:640px){
+  .port-grid{grid-template-columns:1fr}
+  .proceso-steps{grid-template-columns:1fr}
+  .nums-inner{grid-template-columns:1fr 1fr}
+  .frow{grid-template-columns:1fr}
+  .form-card{padding:28px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-stat{display:none}
+  .port-feat-body{padding:28px 24px}
+  .wrap{padding:0 20px}
+}
+  </style>
+</head>
+<body>
+
+<!-- Progress -->
+<div id="bar"></div>
+
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+  <div class="wa-float-tip">Consulta gratis, sin compromiso</div>
+  <a href="https://wa.me/5493875370409?text=Hola%20Federico!%20Vi%20tu%20web%20y%20quiero%20saber%20m%C3%A1s%20sobre%20tus%20servicios."
+     class="wa-float-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+</div>
+
+<!-- Mobile menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()">&#x2715;</button>
+  <a href="#servicios" onclick="closeMob()">Servicios</a>
+  <a href="#portfolio" onclick="closeMob()">Portfolio</a>
+  <a href="#proceso" onclick="closeMob()">Proceso</a>
+  <a href="#contacto" onclick="closeMob()">Contacto</a>
+  <a href="https://wa.me/5493875370409" class="btn btn-wa" target="_blank">WhatsApp</a>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="hdr">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-brand" href="#">Federico <em>Magallanes</em></a>
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li>
+          <a href="https://wa.me/5493875370409?text=Hola%20Federico!"
+             class="nav-cta" target="_blank">WhatsApp</a>
+        </li>
+      </ul>
+      <div class="hamburger" onclick="openMob()"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ring hero-ring-1"></div>
+  <div class="hero-ring hero-ring-2"></div>
+  <div class="hero-ring hero-ring-3"></div>
+
+  <div class="wrap">
+    <div class="hero-inner">
+      <!-- Text -->
+      <div>
+        <div class="hero-live">
+          <div class="hero-live-dot"></div>
+          Disponible · Salta, Argentina
+        </div>
+
+        <h1 class="hero-name">
+          Federico<br><em>Magallanes</em>
+        </h1>
+        <p class="hero-role">Automatización WhatsApp &amp; Meta Ads</p>
+
+        <p class="hero-desc">
+          Hago que tu negocio responda solo, venda solo y crezca solo.<br>
+          Tecnología real para negocios reales de Salta.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-brown">Consulta gratis &rarr;</a>
+          <a href="https://wa.me/5493875370409?text=Hola%20Federico!" class="btn btn-wa" target="_blank">
+            <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-founder">
+          <div class="hero-founder-photo">
+            <img src="./assets/fedefotohd.png"
+                 alt="Federico Magallanes"
+                 onerror="this.parentElement.style.background='var(--brown)';this.style.display='none'">
+          </div>
+          <div class="hero-founder-text">
+            <strong>Federico Magallanes</strong>
+            17 a&ntilde;os · Salta · Especialista en IA y Ads
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="hero-photo-col">
+        <div class="hero-frame">
+          <div class="hero-main-photo">
+            <img src="./assets/disticoig.jpg"
+                 alt="Distico 3D — caso de éxito"
+                 style="object-fit:contain;object-position:center;background:#1A1208;"
+                 onerror="this.src='./assets/verticaldistico.jpeg';this.onerror=null;">
+            <!-- Badge cliente sobre la foto -->
+            <div style="position:absolute;bottom:20px;left:16px;right:16px;z-index:3;
+                        background:rgba(26,18,8,.75);backdrop-filter:blur(8px);
+                        border-radius:12px;padding:12px 16px;
+                        border:1px solid rgba(212,184,150,.2);">
+              <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brown-lt);margin-bottom:4px;">Caso de éxito · Cliente real</div>
+              <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#fff;">Distico 3D</div>
+              <div style="font-size:12px;color:rgba(245,240,230,.55);margin-top:2px;">Negocio de Impresión 3D · +41% ventas · Salta</div>
+            </div>
+          </div>
+          <div class="hero-stat hero-stat-1">
+            <div class="hs-val">+41%</div>
+            <div class="hs-lbl">ventas &middot; Distico 3D</div>
+          </div>
+          <div class="hero-stat hero-stat-2">
+            <div class="hs-val">24/7</div>
+            <div class="hs-lbl">atenci&oacute;n autom&aacute;tica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="m-item">Distico 3D</span><span class="m-sep">/</span>
+    <span class="m-item">Almendra Viajes</span><span class="m-sep">/</span>
+    <span class="m-item">Nardini SRL</span><span class="m-sep">/</span>
+    <span class="m-item">Tauro Soluciones</span><span class="m-sep">/</span>
+    <span class="m-item">MasFutbol</span><span class="m-sep">/</span>
+    <span class="m-item">WhatsApp IA 24/7</span><span class="m-sep">/</span>
+    <span class="m-item">Meta Ads</span><span class="m-sep">/</span>
+    <span class="m-item">Automatizaciones</span><span class="m-sep">/</span>
+    <span class="m-item">Landing Pages</span><span class="m-sep">/</span>
+    <span class="m-item">Distico 3D</span><span class="m-sep">/</span>
+    <span class="m-item">Almendra Viajes</span><span class="m-sep">/</span>
+    <span class="m-item">Nardini SRL</span><span class="m-sep">/</span>
+    <span class="m-item">Tauro Soluciones</span><span class="m-sep">/</span>
+    <span class="m-item">MasFutbol</span><span class="m-sep">/</span>
+    <span class="m-item">WhatsApp IA 24/7</span><span class="m-sep">/</span>
+    <span class="m-item">Meta Ads</span><span class="m-sep">/</span>
+    <span class="m-item">Automatizaciones</span><span class="m-sep">/</span>
+    <span class="m-item">Landing Pages</span><span class="m-sep">/</span>
+  </div>
+</div>
+
+<!-- WHAT I DO -->
+<section class="what">
+  <div class="wrap">
+    <div class="what-grid">
+      <div class="what-lead rv-l">
+        <div class="sec-tag">La soluci&oacute;n</div>
+        <h2 class="sec-title" style="margin:16px 0 20px">Tu negocio<br><em>trabajando solo</em><br>mientras dormis</h2>
+        <p>La tecnolog&iacute;a que antes era solo para empresas grandes, hoy est&aacute; disponible para el comerciante de Salta. Y yo me encargo de que funcione.</p>
+        <div class="what-checks">
+          <div class="what-check">
+            <div class="what-check-num">01</div>
+            <div class="what-checks-text">
+              <strong>Bot que responde y agenda solo</strong>
+              <span>Sin tocar el tel&eacute;fono. Funciona de noche, fines de semana, siempre.</span>
+            </div>
+          </div>
+          <div class="what-check">
+            <div class="what-check-num">02</div>
+            <div class="what-checks-text">
+              <strong>Anuncios que atraen clientes reales</strong>
+              <span>No alcance gen&eacute;rico &mdash; clientes que ya quieren lo que vend&eacute;s.</span>
+            </div>
+          </div>
+          <div class="what-check">
+            <div class="what-check-num">03</div>
+            <div class="what-checks-text">
+              <strong>Landing que convierte visitas en mensajes</strong>
+              <span>Sitios dise&ntilde;ados para un solo objetivo: que te escriban.</span>
+            </div>
+          </div>
+          <div class="what-check">
+            <div class="what-check-num">04</div>
+            <div class="what-checks-text">
+              <strong>Setup propio, sin intermediarios</strong>
+              <span>Mis propios servidores. Tus datos seguros. Sin sorpresas.</span>
+            </div>
+          </div>
+        </div>
+        <a href="#contacto" class="btn btn-dark">Quiero esto para mi negocio &rarr;</a>
+      </div>
+
+      <div class="pain-cards rv-r">
+        <div class="pain-card d1">
+          <div class="pain-bar"></div>
+          <div>
+            <strong>Perd&eacute;s clientes por no responder r&aacute;pido</strong>
+            <span>El que no responde en minutos pierde la venta. Tu competencia s&iacute; lo hace.</span>
+          </div>
+        </div>
+        <div class="pain-card d2">
+          <div class="pain-bar"></div>
+          <div>
+            <strong>Gast&aacute;s en anuncios sin ver resultados</strong>
+            <span>Sin estrategia ni optimizaci&oacute;n, la publicidad quema presupuesto.</span>
+          </div>
+        </div>
+        <div class="pain-card d3">
+          <div class="pain-bar"></div>
+          <div>
+            <strong>Todo manual, una y otra vez</strong>
+            <span>Turnos, presupuestos, preguntas frecuentes &mdash; horas perdidas cada d&iacute;a.</span>
+          </div>
+        </div>
+        <div class="pain-card d4">
+          <div class="pain-bar"></div>
+          <div>
+            <strong>Tu web no convierte visitas en clientes</strong>
+            <span>Un sitio gen&eacute;rico no vende. Necesit&aacute;s una landing dise&ntilde;ada para eso.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag">Servicios</div>
+      <h2 class="sec-title">Todo lo que necesit&aacute;s<br>para <em>escalar</em></h2>
+      <p class="sec-sub">Pensados para negocios locales de Salta que quieren crecer con tecnolog&iacute;a real.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card rv d1">
+        <div class="serv-num">01</div>
+        <h3>Chatbot WhatsApp IA 24/7</h3>
+        <p>Un vendedor autom&aacute;tico que responde consultas, califica leads y agenda reuniones en tu WhatsApp &mdash; sin que vos intervengas. Integrado con Google Calendar y tu CRM.</p>
+        <div class="serv-pills">
+          <span class="serv-pill">n8n</span>
+          <span class="serv-pill">Evolution API</span>
+          <span class="serv-pill">OpenAI</span>
+          <span class="serv-pill">7&ndash;10 d&iacute;as</span>
+        </div>
+      </div>
+      <div class="serv-card rv d2">
+        <div class="serv-num">02</div>
+        <h3>Meta Ads</h3>
+        <p>Campa&ntilde;as en Facebook e Instagram optimizadas para atraer clientes calificados. Segmentaci&oacute;n local en Salta, creatividades que convierten, reportes semanales.</p>
+        <div class="serv-pills">
+          <span class="serv-pill">Facebook Ads</span>
+          <span class="serv-pill">Instagram Ads</span>
+          <span class="serv-pill">Retargeting</span>
+          <span class="serv-pill">5 d&iacute;as setup</span>
+        </div>
+      </div>
+      <div class="serv-card rv d3">
+        <div class="serv-num">03</div>
+        <h3>Automatizaciones &amp; CRM</h3>
+        <p>Turnos autom&aacute;ticos con recordatorios, respuestas a FAQs con IA, integraci&oacute;n con Google Sheets o HubSpot. Tu operaci&oacute;n en piloto autom&aacute;tico.</p>
+        <div class="serv-pills">
+          <span class="serv-pill">Turnos</span>
+          <span class="serv-pill">FAQs IA</span>
+          <span class="serv-pill">Google Sheets</span>
+          <span class="serv-pill">3&ndash;5 d&iacute;as</span>
+        </div>
+      </div>
+      <div class="serv-card rv d4">
+        <div class="serv-num">04</div>
+        <h3>Landing Pages</h3>
+        <p>Sitios dise&ntilde;ados con un solo objetivo: convertir visitas en clientes. Mobile-first, r&aacute;pidos, con CTAs de WhatsApp y formularios conectados a tu CRM.</p>
+        <div class="serv-pills">
+          <span class="serv-pill">HTML/CSS</span>
+          <span class="serv-pill">GitHub Pages</span>
+          <span class="serv-pill">Mobile-first</span>
+          <span class="serv-pill">5&ndash;7 d&iacute;as</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px">
+      <a href="https://wa.me/5493875370409?text=Hola%20Federico!%20Quiero%20saber%20el%20precio%20para%20mi%20negocio."
+         class="btn btn-wa" target="_blank">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Consult&aacute; el precio para tu negocio
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="nums">
+  <div class="nums-inner">
+    <div class="num-item rv d1">
+      <div class="num-val" data-target="41" data-suffix="%">0%</div>
+      <div class="num-lbl">Aumento en ventas<br>Distico 3D &middot; 2 meses</div>
+    </div>
+    <div class="num-item rv d2">
+      <div class="num-val">24/7</div>
+      <div class="num-lbl">Atenci&oacute;n autom&aacute;tica<br>sin intervenci&oacute;n manual</div>
+    </div>
+    <div class="num-item rv d3">
+      <div class="num-val" data-target="100" data-prefix="+">0</div>
+      <div class="num-lbl">Mensajes semanales<br>gestionados autom&aacute;ticamente</div>
+    </div>
+    <div class="num-item rv d4">
+      <div class="num-val">2.3s</div>
+      <div class="num-lbl">Tiempo de respuesta<br>del chatbot</div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag">Portfolio</div>
+      <h2 class="sec-title">Casos reales,<br><em>resultados reales</em></h2>
+      <p class="sec-sub">Negocios de Salta que apostaron a la tecnolog&iacute;a y se not&oacute;.</p>
+    </div>
+
+    <!-- Featured: Distico 3D -->
+    <div class="port-featured rv">
+      <div class="port-feat-img" style="background:#111">
+        <video autoplay muted loop playsinline
+               style="width:100%;height:100%;object-fit:cover;display:block;">
+          <source src="./assets/distico-video.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="port-feat-body">
+        <div class="port-tag">Caso de estudio destacado</div>
+        <h2>Distico 3D</h2>
+        <p>Impresión 3D en Salta. Implementamos una landing page + Chatbot WhatsApp IA 24/7 que respondía, asesoraba y agendaba automáticamente sin intervención humana.</p>
+        <div class="port-metrics">
+          <div class="port-metric">
+            <div class="port-metric-val">+41%</div>
+            <div class="port-metric-lbl">aumento en ventas en 2 meses</div>
+          </div>
+          <div class="port-metric">
+            <div class="port-metric-val">+100</div>
+            <div class="port-metric-lbl">mensajes por semana gestionados automáticamente</div>
+          </div>
+          <div class="port-metric">
+            <div class="port-metric-val">2.3s</div>
+            <div class="port-metric-lbl">tiempo de respuesta promedio del chatbot</div>
+          </div>
+        </div>
+        <div class="port-tag">Chatbot IA &middot; Landing Page</div>
+      </div>
+    </div>
+
+    <!-- Grid: 4 clients -->
+    <div class="port-grid">
+
+      <!-- Almendra Viajes -->
+      <div class="port-card rv d1">
+        <div class="port-img">
+          <img src="./assets/almendrahd.jpg"
+               alt="Almendra Viajes" loading="lazy"
+               style="object-fit:contain;object-position:center;background:#0d0d0d;"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="port-img-text"><span>AV</span></div>
+          <div class="port-overlay"><div class="port-overlay-label">Ver caso</div></div>
+        </div>
+        <div class="port-body">
+          <div class="port-tag">Meta Ads &middot; Contenido</div>
+          <h3>Almendra Viajes</h3>
+          <p><strong>Agencia de viajes con sede en Salta.</strong> Diseño de flyers, contenido para redes sociales y campañas de Meta Ads para destinos como Camborió.</p>
+          <div class="port-result">Mayor alcance orgánico &middot; comunidad en crecimiento</div>
+        </div>
+      </div>
+
+      <!-- Nardini SRL -->
+      <div class="port-card rv d2">
+        <div class="port-img" style="background:#fff">
+          <img src="./assets/nardinilogo.jpeg"
+               alt="Nardini SRL" loading="lazy"
+               style="object-fit:contain;padding:20px;"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="port-img-text" style="display:none"><span>NR</span></div>
+          <div class="port-overlay"><div class="port-overlay-label">Ver caso</div></div>
+        </div>
+        <div class="port-body">
+          <div class="port-tag">Meta Ads &middot; Automatizaci&oacute;n</div>
+          <h3>Nardini SRL</h3>
+          <p>Taller mec&aacute;nico y centro YPF. Campa&ntilde;as de Meta Ads que trajeron reservas para services y cambios de aceite en YPF Boxes.</p>
+          <div class="port-result">100% agenda autom&aacute;tica &middot; 0 turnos perdidos</div>
+        </div>
+      </div>
+
+      <!-- Tauro -->
+      <div class="port-card rv d3">
+        <div class="port-img">
+          <img src="./assets/tauro.jpg"
+               alt="Tauro Soluciones Integrales" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="port-img-text"><span>TS</span></div>
+          <div class="port-overlay"><div class="port-overlay-label">Ver caso</div></div>
+        </div>
+        <div class="port-body">
+          <div class="port-tag">Contenido &middot; Dise&ntilde;o</div>
+          <h3>Tauro Soluciones Integrales</h3>
+          <p>Herrer&iacute;a y construcci&oacute;n en Salta. Identidad visual, flyers institucionales y contenido para redes.</p>
+          <div class="port-result">Identidad profesional &middot; presencia en redes</div>
+        </div>
+      </div>
+
+      <!-- MasFutbol -->
+      <div class="port-card rv d4">
+        <div class="port-img">
+          <img src="./assets/portadadavid.jpg"
+               alt="MasFutbol" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="port-img-text"><span>MF</span></div>
+          <div class="port-overlay"><div class="port-overlay-label">Ver caso</div></div>
+        </div>
+        <div class="port-body">
+          <div class="port-tag">Meta Ads &middot; Contenido</div>
+          <h3>MasFutbol</h3>
+          <p>Complejo de f&uacute;tbol 5 en Salta. Contenido para Instagram + campa&ntilde;as de Meta Ads para llenar turnos de cancha.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px">
+      <a href="https://www.instagram.com/federicomagallaness" class="btn btn-ghost" target="_blank">
+        Ver m&aacute;s trabajos en @fedemagallaneees &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-inner">
+      <div class="about-photo-wrap rv-s">
+        <div class="about-photo-ring"></div>
+        <div class="about-photo">
+          <img src="./assets/fedefotohd.png"
+               alt="Federico Magallanes"
+               onerror="this.parentElement.style.background='var(--brown-bg)'">
+        </div>
+      </div>
+      <div class="about-text rv-r">
+        <div class="sec-tag">Qui&eacute;n soy</div>
+        <h2 class="sec-title" style="margin:16px 0 20px">Federico<br><em>Magallanes</em></h2>
+        <p>Tengo 17 a&ntilde;os, soy de Salta y me especializo en <strong>automatizaci&oacute;n con IA y publicidad digital</strong> para negocios locales.</p>
+        <p>No soy una agencia gen&eacute;rica. Entiendo el mercado salteno, manejo mis propios servidores VPS y trabajo con un solo objetivo: que veas resultados medibles.</p>
+        <p><strong>Conocimiento local + tecnolog&iacute;a avanzada = crecimiento real.</strong></p>
+        <div class="about-badges">
+          <span class="about-badge">Salta, Argentina</span>
+          <span class="about-badge">n8n & Evolution API</span>
+          <span class="about-badge">Meta Ads Partner</span>
+          <span class="about-badge">Servidores VPS propios</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testi">
+  <div class="testi-inner">
+    <div class="testi-photo">
+      <img src="./assets/portadadistico.jpg"
+           alt="Distico 3D"
+           onerror="this.parentElement.style.background='var(--ink-mid)'">
+      <div class="testi-photo-veil"></div>
+    </div>
+    <div class="testi-content rv-r">
+      <div class="testi-quote">&ldquo;</div>
+      <p class="testi-text">
+        Pasamos de cero consultas a m&aacute;s de 100 mensajes semanales y las ventas subieron un 41% en dos meses. El bot responde solo, yo me enfoco en producir.
+      </p>
+      <div class="testi-author">
+        <strong>Alejo Diez G&oacute;mez</strong>
+        <span>Due&ntilde;o de Distico 3D &middot; @distico3d &middot; Salta</span>
+      </div>
+      <div class="testi-badge">+41% ventas &middot; 2 meses</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag">C&oacute;mo trabajo</div>
+      <h2 class="sec-title" style="color:#fff">Del primer mensaje<br>al sistema <em>funcionando</em></h2>
+    </div>
+    <div class="proceso-steps">
+      <div class="paso rv d1">
+        <div class="paso-n">01</div>
+        <h3>Llamada de diagn&oacute;stico</h3>
+        <p>30 minutos gratis. Entiendo tu negocio y qu&eacute; soluci&oacute;n tiene sentido para vos.</p>
+      </div>
+      <div class="paso rv d2">
+        <div class="paso-n">02</div>
+        <h3>Propuesta a medida</h3>
+        <p>Qu&eacute; voy a hacer, en cu&aacute;nto tiempo y cu&aacute;nto cuesta. Sin letra chica.</p>
+      </div>
+      <div class="paso rv d3">
+        <div class="paso-n">03</div>
+        <h3>Implementaci&oacute;n</h3>
+        <p>Setup completo. Prob&aacute;s el flujo antes del lanzamiento. Sin compromiso hasta que lo veas funcionar.</p>
+      </div>
+      <div class="paso rv d4">
+        <div class="paso-n">04</div>
+        <h3>Resultados &amp; soporte</h3>
+        <p>Lanzamos, medimos y mejoramos. Soporte continuo incluido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="form-sec" id="contacto">
+  <div class="wrap">
+    <div class="form-wrap">
+      <div class="form-info rv-l">
+        <div class="sec-tag">Contacto</div>
+        <h2 class="sec-title" style="margin:16px 0 16px">&iquest;Hablamos sobre<br>tu <em>negocio?</em></h2>
+        <p>Complet&aacute; el formulario y en menos de 2 horas te escribo con una propuesta pensada para tu negocio en Salta.</p>
+        <div class="form-benefits">
+          <div class="form-benefit">Respuesta en menos de 2 horas &middot; lun&ndash;vie 9&ndash;18 hs</div>
+          <div class="form-benefit">Diagn&oacute;stico gratuito de 30 minutos</div>
+          <div class="form-benefit">Propuesta sin compromiso &middot; Pago por resultado</div>
+        </div>
+        <div class="form-wa-line">
+          <span>&iquest;Prefer&iacute;s escribirme directo?</span>
+          <a href="https://wa.me/5493875370409" class="form-wa-lnk" target="_blank">
+            <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card rv-r">
+        <form id="leadForm" novalidate>
+          <div class="frow">
+            <div class="fg">
+              <label for="nombre">Nombre <span class="req">*</span></label>
+              <input type="text" id="nombre" name="nombre" class="fc" placeholder="Juan Garc&iacute;a" required>
+            </div>
+            <div class="fg">
+              <label for="telefono">WhatsApp <span class="req">*</span></label>
+              <input type="tel" id="telefono" name="telefono" class="fc" placeholder="+54 9 387..." required>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" class="fc" placeholder="juan@negocio.com" required>
+          </div>
+          <div class="fg">
+            <label for="negocio">Nombre de tu negocio <span class="req">*</span></label>
+            <input type="text" id="negocio" name="negocio" class="fc" placeholder="Ej: Panader&iacute;a El Trigo" required>
+          </div>
+          <div class="frow">
+            <div class="fg">
+              <label for="tipoNegocio">Tipo de negocio <span class="req">*</span></label>
+              <select id="tipoNegocio" name="tipoNegocio" class="fc" required>
+                <option value="" disabled selected>Seleccion&aacute;&hellip;</option>
+                <option value="Comercio">Comercio</option>
+                <option value="Gastronom&iacute;a">Gastronom&iacute;a</option>
+                <option value="Servicios profesionales">Servicios profesionales</option>
+                <option value="Deportes y bienestar">Deportes y bienestar</option>
+                <option value="Inmobiliaria o turismo">Inmobiliaria / turismo</option>
+                <option value="Empresa mediana">Empresa mediana</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="servicio">&iquest;Qu&eacute; necesit&aacute;s? <span class="req">*</span></label>
+              <select id="servicio" name="servicio" class="fc" required>
+                <option value="" disabled selected>Seleccion&aacute;&hellip;</option>
+                <option value="Chatbot WhatsApp IA">Chatbot WhatsApp IA</option>
+                <option value="Meta Ads">Meta Ads</option>
+                <option value="Landing page">Landing page</option>
+                <option value="Automatizaciones / CRM">Automatizaciones / CRM</option>
+                <option value="Paquete completo">Paquete completo</option>
+                <option value="Asesoramiento">Quiero asesoramiento</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="presupuesto">Presupuesto aproximado</label>
+            <select id="presupuesto" name="presupuesto" class="fc">
+              <option value="" disabled selected>Seleccion&aacute; un rango&hellip;</option>
+              <option value="Menos de $200.000">Menos de $200.000</option>
+              <option value="$200.000 - $400.000">$200.000 &ndash; $400.000</option>
+              <option value="$400.000 - $700.000">$400.000 &ndash; $700.000</option>
+              <option value="M&aacute;s de $700.000">M&aacute;s de $700.000</option>
+              <option value="Sin definir">Sin definir</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="mensaje">Cont&aacute;me m&aacute;s (opcional)</label>
+            <textarea id="mensaje" name="mensaje" class="fc" placeholder="&iquest;Cu&aacute;l es tu mayor problema hoy? &iquest;Qu&eacute; resultado quer&eacute;s?"></textarea>
+          </div>
+          <button type="submit" class="sub-btn" id="submitBtn">
+            <span id="submitText">Quiero mi consulta gratis &rarr;</span>
+          </button>
+          <p class="form-note">Tus datos son confidenciales. Solo Federico los ve.</p>
+        </form>
+        <div class="form-status" id="formStatus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag">Preguntas frecuentes</div>
+      <h2 class="sec-title">&iquest;Ten&eacute;s dudas? <em>Normal.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          &iquest;Cu&aacute;nto tarda en implementarse el chatbot?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-ans"><p>Entre 7 y 10 d&iacute;as desde que empezamos. Antes del lanzamiento probamos el flujo completo juntos para que veas c&oacute;mo funciona en tu WhatsApp.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          &iquest;Necesito conocimientos t&eacute;cnicos?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-ans"><p>Para nada. Me encargo del setup completo: servidores, integraciones, configuraci&oacute;n. Vos us&aacute;s tu WhatsApp normalmente y el bot hace el trabajo.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          &iquest;Qu&eacute; pasa si no veo resultados?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-ans"><p>Trabajamos con objetivos claros desde el d&iacute;a uno. Si no se alcanzan, revisamos la estrategia sin costo adicional. La idea es que veas resultados antes de comprometerte.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          &iquest;Solo trabaj&aacute;s con negocios de Salta?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-ans"><p>Mi foco es Salta y el norte argentino donde entiendo el mercado. Tambi&eacute;n trabajo con negocios de todo el pa&iacute;s de forma remota.</p></div>
+      </div>
+      <div class="faq-item rv">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          &iquest;Cu&aacute;nto cuesta en promedio?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-ans"><p>Desde $200.000 para automatizaciones b&aacute;sicas hasta $700.000+ para paquetes completos. La consulta inicial es gratis y ah&iacute; te doy una propuesta concreta para tu caso.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="f-logo">Federico <em>Magallanes</em></div>
+        <p class="f-desc">Automatizaci&oacute;n con IA y publicidad digital para negocios de Salta que quieren escalar con tecnolog&iacute;a real.</p>
+        <div class="f-socials">
+          <a href="https://www.instagram.com/federicomagallaness" class="f-social" target="_blank">Instagram</a>
+          <a href="https://wa.me/5493875370409" class="f-social" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li><a href="#servicios">Chatbot WhatsApp IA</a></li>
+          <li><a href="#servicios">Meta Ads</a></li>
+          <li><a href="#servicios">Automatizaciones</a></li>
+          <li><a href="#servicios">Landing Pages</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/5493875370409">+54 9 387 537-0409</a></li>
+          <li><a href="https://www.instagram.com/federicomagallaness">@federicomagallaness</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p>&copy; 2026 Federico Magallanes &middot; Salta, Argentina</p>
+      <p>&iquest;Quer&eacute;s una landing as&iacute;? <a href="#contacto">Escrib&iacute;me &rarr;</a></p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+/* CONFIG */
+const CONFIG = {
+  OPENROUTER_API_KEY: '',
+  APPS_SCRIPT_URL:    'https://script.google.com/macros/s/AKfycbzl3anaTdxsSqbPx8i8tG_7SltuQDxnfmtHs-2JU6y7Nf8JRyfxQOPTPVXw31a_K10x/exec',
+  LLM_MODEL:          'google/gemini-flash-1.5',
+  WHATSAPP:           '5493875370409',
+};
+
+/* PROGRESS BAR */
+window.addEventListener('scroll', () => {
+  const s = window.scrollY, t = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('bar').style.width = (s / t * 100) + '%';
+  document.getElementById('hdr').classList.toggle('on', s > 20);
+});
+
+/* MOBILE NAV */
+function openMob()  { document.getElementById('mobMenu').classList.add('open');  document.body.style.overflow='hidden'; }
+function closeMob() { document.getElementById('mobMenu').classList.remove('open'); document.body.style.overflow=''; }
+
+/* REVEAL ON SCROLL */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+document.querySelectorAll('.rv,.rv-l,.rv-r,.rv-s').forEach(el => obs.observe(el));
+
+/* COUNTER ANIMATION */
+function counter(el) {
+  const target = +el.dataset.target;
+  if (isNaN(target)) return;
+  const prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '';
+  let start = null;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / 1800, 1);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.textContent = prefix + Math.floor(e * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const cobs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting && e.target.dataset.target) { counter(e.target); cobs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => cobs.observe(el));
+
+/* FAQ */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item'), ans = item.querySelector('.faq-ans'), open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-ans').style.maxHeight = '0'; });
+  if (!open) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+}
+
+/* OPENROUTER LEAD SCORING */
+async function scoreLead(data) {
+  const prompt = `Sos un experto en marketing digital en Argentina. Analizá este lead para una agencia de automatización y Meta Ads en Salta:
+
+Negocio: ${data.negocio} (${data.tipoNegocio})
+Servicio: ${data.servicio}
+Presupuesto: ${data.presupuesto || 'No especificó'}
+Mensaje: ${data.mensaje || 'Sin mensaje'}
+
+Evaluá: claridad de necesidad, presupuesto, potencial, urgencia.
+Respondé SOLO JSON sin markdown: {"score":[1-10],"nivel":"hot|warm|cold","accion":"acción en 10 palabras","notas":"observación breve"}`;
+
+  try {
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${CONFIG.OPENROUTER_API_KEY}`, 'Content-Type': 'application/json', 'HTTP-Referer': location.href, 'X-Title': 'Federico Magallanes Lead Scorer' },
+      body: JSON.stringify({ model: CONFIG.LLM_MODEL, messages: [{ role: 'user', content: prompt }], max_tokens: 200, temperature: 0.3 }),
+    });
+    const json = await r.json();
+    const raw = (json.choices?.[0]?.message?.content || '{}').replace(/```json|```/g, '').trim();
+    return JSON.parse(raw);
+  } catch(e) {
+    return { score: null, nivel: 'sin_analisis', accion: 'Revisar manualmente', notas: 'Error LLM' };
+  }
+}
+
+/* SAVE TO SHEETS */
+async function saveToSheets(payload) {
+  try {
+    await fetch(CONFIG.APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+  } catch(e) { console.warn('Sheets:', e.message); }
+}
+
+/* FORM */
+document.getElementById('leadForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target, btn = document.getElementById('submitBtn'), txt = document.getElementById('submitText'), status = document.getElementById('formStatus');
+
+  const req = ['nombre','telefono','email','negocio','tipoNegocio','servicio'];
+  let ok = true;
+  req.forEach(f => { const el = form.elements[f]; if (!el.value.trim()) { el.style.borderColor='#B02020'; el.addEventListener('input',()=>el.style.borderColor='',{once:true}); ok=false; } });
+  if (!ok) { status.className='form-status error'; status.textContent='Completá todos los campos obligatorios.'; return; }
+
+  const fd = {
+    nombre: form.nombre.value.trim(), email: form.email.value.trim(),
+    telefono: form.telefono.value.trim(), negocio: form.negocio.value.trim(),
+    tipoNegocio: form.tipoNegocio.value, servicio: form.servicio.value,
+    presupuesto: form.presupuesto.value || 'No especificó',
+    mensaje: form.mensaje.value.trim(),
+    userAgent: navigator.userAgent, timestamp: new Date().toISOString(),
+  };
+
+  btn.disabled = true;
+  txt.innerHTML = '<div class="spinner"></div> Analizando&hellip;';
+  status.className = 'form-status loading'; status.textContent = 'Procesando tu información…';
+
+  try {
+    const llm = await scoreLead(fd);
+    await saveToSheets({ ...fd, ...llm });
+
+    status.className = 'form-status success';
+    status.innerHTML = `Listo, <strong>${fd.nombre.split(' ')[0]}</strong>! Tu consulta llegó. En menos de 2 horas te escribo por WhatsApp o email.`;
+    form.reset(); txt.textContent = 'Enviado correctamente';
+
+    setTimeout(() => {
+      const msg = encodeURIComponent(`Hola Federico! Soy ${fd.nombre}, acabo de completar el formulario de tu web. Tengo ${fd.negocio} y me interesa ${fd.servicio}.`);
+      window.open(`https://wa.me/${CONFIG.WHATSAPP}?text=${msg}`, '_blank');
+    }, 2000);
+
+  } catch(err) {
+    status.className = 'form-status error';
+    status.innerHTML = `Hubo un error. <a href="https://wa.me/${CONFIG.WHATSAPP}" target="_blank" style="color:var(--wa);font-weight:700">Escribime por WhatsApp &rarr;</a>`;
+    btn.disabled = false; txt.textContent = 'Reintentar &rarr;';
+  }
+});
+</script>
+</body>
+</html>
