@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Federico Magallanes — Automatización WhatsApp y Meta Ads para negocios de Salta. Resultados medibles en 60 días.">
   <title>Federico Magallanes — Automatización & Meta Ads · Salta</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Poppins:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
   <style>
 
 /* ════════════════════════════════════════════════
@@ -754,6 +754,63 @@ textarea.fc{resize:vertical;min-height:96px}
   .port-feat-body{padding:28px 24px}
   .wrap{padding:0 20px}
 }
+
+/* ════════════════════════════════════════════════
+   NEW AESTHETIC — Blobs · Squiggles · Bold type
+════════════════════════════════════════════════ */
+
+/* Blob shapes — organic floating elements */
+.blob-shape{position:absolute;pointer-events:none;z-index:0;will-change:border-radius,transform}
+.blob-a{
+  width:520px;height:520px;top:-140px;right:-180px;
+  background:radial-gradient(ellipse at 40% 40%,rgba(212,184,150,.1) 0%,transparent 70%);
+  border-radius:60% 40% 55% 45%/55% 45% 55% 45%;
+  animation:blobMorph 18s ease-in-out infinite;
+}
+.blob-b{
+  width:340px;height:340px;bottom:20px;left:-110px;
+  background:radial-gradient(ellipse at 60% 60%,rgba(140,98,57,.13) 0%,transparent 70%);
+  border-radius:40% 60% 30% 70%/60% 40% 60% 40%;
+  animation:blobMorph 12s ease-in-out infinite reverse;
+}
+.blob-c{
+  width:200px;height:200px;top:45%;right:4%;
+  background:radial-gradient(ellipse,rgba(184,138,90,.08) 0%,transparent 70%);
+  border-radius:70% 30% 50% 50%/30% 70% 30% 70%;
+  animation:blobMorph 9s ease-in-out infinite 2s;
+}
+@keyframes blobMorph{
+  0%,100%{border-radius:60% 40% 55% 45%/55% 45% 55% 45%}
+  25%{border-radius:40% 60% 35% 65%/45% 55% 65% 35%}
+  50%{border-radius:55% 45% 70% 30%/65% 35% 45% 55%}
+  75%{border-radius:35% 65% 45% 55%/50% 50% 40% 60%}
+}
+
+/* Squiggle SVG decorator */
+.squig{display:block;overflow:visible;margin-top:10px}
+.squig-center{margin:10px auto 0}
+
+/* Hero updates */
+.hero-name{font-family:'Space Grotesk','Poppins',sans-serif;font-size:clamp(52px,7vw,96px);font-weight:800;line-height:1.02;letter-spacing:-2px;color:var(--ivory);margin:12px 0 10px}
+.hero-name em{font-style:italic;font-family:'Playfair Display',serif;color:var(--brown-lt);font-weight:700}
+.hero-role{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--brown-lt);margin-bottom:22px}
+.hero-desc{font-size:clamp(16px,1.7vw,19px);color:rgba(245,240,230,.78);line-height:1.75;margin-bottom:36px}
+.hero-desc strong{color:var(--ivory);font-weight:700}
+
+/* Section titles — bolder */
+.sec-title{font-family:'Space Grotesk','Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--ink);margin:12px 0 16px}
+.sec-title em{font-style:italic;font-family:'Playfair Display',serif;color:var(--brown)}
+
+/* Service card subtle blob accent */
+.serv-card{position:relative;overflow:hidden}
+.serv-card::before{content:'';position:absolute;width:140px;height:140px;top:-50px;right:-50px;border-radius:50%;background:rgba(212,184,150,.05);pointer-events:none}
+
+/* About section — bigger photo frame */
+.about-photo{border-radius:140px 140px 40px 40px}
+
+/* Process step number — bold style */
+.paso-num{font-family:'Space Grotesk','Poppins',sans-serif;font-size:48px;font-weight:800;color:var(--brown);opacity:.25;line-height:1;margin-bottom:8px}
+
   </style>
 </head>
 <body>
@@ -802,6 +859,9 @@ textarea.fc{resize:vertical;min-height:96px}
 
 <!-- HERO -->
 <section class="hero">
+  <div class="blob-shape blob-a"></div>
+  <div class="blob-shape blob-b"></div>
+  <div class="blob-shape blob-c"></div>
   <div class="hero-ring hero-ring-1"></div>
   <div class="hero-ring hero-ring-2"></div>
   <div class="hero-ring hero-ring-3"></div>
@@ -818,11 +878,11 @@ textarea.fc{resize:vertical;min-height:96px}
         <h1 class="hero-name">
           Federico<br><em>Magallanes</em>
         </h1>
-        <p class="hero-role">Automatización WhatsApp &amp; Meta Ads</p>
+        <p class="hero-role">Automatización &amp; Meta Ads · Salta</p>
 
         <p class="hero-desc">
-          Hago que tu negocio responda solo, venda solo y crezca solo.<br>
-          Tecnología real para negocios reales de Salta.
+          Tu negocio pierde clientes cada vez que tarda en responder.<br>
+          <strong>Lo arreglo en menos de 30 días, con IA real.</strong>
         </p>
 
         <div class="hero-actions">
@@ -982,14 +1042,15 @@ textarea.fc{resize:vertical;min-height:96px}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-tag">Servicios</div>
-      <h2 class="sec-title">Todo lo que necesit&aacute;s<br>para <em>escalar</em></h2>
-      <p class="sec-sub">Pensados para negocios locales de Salta que quieren crecer con tecnolog&iacute;a real.</p>
+      <h2 class="sec-title">Tu negocio trabaja<br>cuando vos <em>dormís.</em></h2>
+      <svg class="squig squig-center" width="120" height="14" viewBox="0 0 120 14"><path d="M0 7 C15 0,30 14,45 7 S75 0,90 7 S110 14,120 7" stroke="var(--brown)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <p class="sec-sub" style="margin-top:20px">Automatización, publicidad y tecnología IA. Para negocios de Salta que ya no quieren perder tiempo ni clientes.</p>
     </div>
     <div class="serv-grid">
       <div class="serv-card rv d1">
         <div class="serv-num">01</div>
         <h3>Chatbot WhatsApp IA 24/7</h3>
-        <p>Un vendedor autom&aacute;tico que responde consultas, califica leads y agenda reuniones en tu WhatsApp &mdash; sin que vos intervengas. Integrado con Google Calendar y tu CRM.</p>
+        <p>Tu WhatsApp responde solo a las 3AM, califica si el cliente sirve, y agenda en tu Google Calendar &mdash; todo sin que vos toques el cel&eacute;fono. Clientes de Salta probado.</p>
         <div class="serv-pills">
           <span class="serv-pill">n8n</span>
           <span class="serv-pill">Evolution API</span>
@@ -999,8 +1060,8 @@ textarea.fc{resize:vertical;min-height:96px}
       </div>
       <div class="serv-card rv d2">
         <div class="serv-num">02</div>
-        <h3>Meta Ads</h3>
-        <p>Campa&ntilde;as en Facebook e Instagram optimizadas para atraer clientes calificados. Segmentaci&oacute;n local en Salta, creatividades que convierten, reportes semanales.</p>
+        <h3>Meta Ads que venden</h3>
+        <p>No gastás en publicidad para que te ignoren. Armo campa&ntilde;as en Facebook e Instagram segmentadas para Salta: creativas que paran el scroll, clientes que llegan solos.</p>
         <div class="serv-pills">
           <span class="serv-pill">Facebook Ads</span>
           <span class="serv-pill">Instagram Ads</span>
@@ -1010,8 +1071,8 @@ textarea.fc{resize:vertical;min-height:96px}
       </div>
       <div class="serv-card rv d3">
         <div class="serv-num">03</div>
-        <h3>Automatizaciones &amp; CRM</h3>
-        <p>Turnos autom&aacute;ticos con recordatorios, respuestas a FAQs con IA, integraci&oacute;n con Google Sheets o HubSpot. Tu operaci&oacute;n en piloto autom&aacute;tico.</p>
+        <h3>Operación en piloto automático</h3>
+        <p>Turnos que se reservan solos, recordatorios que manda WhatsApp, FAQs que responde la IA. Vos hacés lo tuyo; el sistema hace el resto. Sin contratar más personal.</p>
         <div class="serv-pills">
           <span class="serv-pill">Turnos</span>
           <span class="serv-pill">FAQs IA</span>
@@ -1021,8 +1082,8 @@ textarea.fc{resize:vertical;min-height:96px}
       </div>
       <div class="serv-card rv d4">
         <div class="serv-num">04</div>
-        <h3>Landing Pages</h3>
-        <p>Sitios dise&ntilde;ados con un solo objetivo: convertir visitas en clientes. Mobile-first, r&aacute;pidos, con CTAs de WhatsApp y formularios conectados a tu CRM.</p>
+        <h3>Landing que convierte de verdad</h3>
+        <p>Una p&aacute;gina no es un panfleto digital. La dise&ntilde;o para que cada visita acabe en un mensaje de WhatsApp o en un formulario. R&aacute;pida, mobile-first, lista en una semana.</p>
         <div class="serv-pills">
           <span class="serv-pill">HTML/CSS</span>
           <span class="serv-pill">GitHub Pages</span>
@@ -1068,8 +1129,9 @@ textarea.fc{resize:vertical;min-height:96px}
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-tag">Portfolio</div>
-      <h2 class="sec-title">Casos reales,<br><em>resultados reales</em></h2>
-      <p class="sec-sub">Negocios de Salta que apostaron a la tecnolog&iacute;a y se not&oacute;.</p>
+      <h2 class="sec-title">Negocios de Salta<br>que <em>ya lo usan.</em></h2>
+      <svg class="squig squig-center" width="120" height="14" viewBox="0 0 120 14"><path d="M0 7 C15 0,30 14,45 7 S75 0,90 7 S110 14,120 7" stroke="var(--brown)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <p class="sec-sub" style="margin-top:20px">No son promesas. Son clientes reales, con n&uacute;meros reales. Mirá lo que pasó cuando apostaron a la tecnolog&iacute;a.</p>
     </div>
 
     <!-- Featured: Distico 3D -->
@@ -1198,9 +1260,10 @@ textarea.fc{resize:vertical;min-height:96px}
       <div class="about-text rv-r">
         <div class="sec-tag">Qui&eacute;n soy</div>
         <h2 class="sec-title" style="margin:16px 0 20px">Federico<br><em>Magallanes</em></h2>
-        <p>Tengo 17 a&ntilde;os, soy de Salta y me especializo en <strong>automatizaci&oacute;n con IA y publicidad digital</strong> para negocios locales.</p>
-        <p>No soy una agencia gen&eacute;rica. Entiendo el mercado salteno, manejo mis propios servidores VPS y trabajo con un solo objetivo: que veas resultados medibles.</p>
-        <p><strong>Conocimiento local + tecnolog&iacute;a avanzada = crecimiento real.</strong></p>
+        <svg class="squig squig-left" width="100" height="14" viewBox="0 0 120 14"><path d="M0 7 C15 0,30 14,45 7 S75 0,90 7 S110 14,120 7" stroke="var(--brown)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <p style="margin-top:20px">17 a&ntilde;os, Salta, y ya ten&iacute;a negocios locales como clientes antes de terminar el colegio. Me especializo en <strong>IA aplicada y publicidad digital</strong> — no como hobby, como trabajo real.</p>
+        <p>No tercerizo. Yo mismo programo los bots, configuro los servidores VPS, armo las campa&ntilde;as y te mando el reporte. Sin intermediarios, sin sorpresas.</p>
+        <p><strong>Tecnolog&iacute;a de agencia grande, trato de socio de negocio.</strong></p>
         <div class="about-badges">
           <span class="about-badge">Salta, Argentina</span>
           <span class="about-badge">n8n & Evolution API</span>
