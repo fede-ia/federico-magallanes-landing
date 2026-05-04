@@ -756,60 +756,44 @@ textarea.fc{resize:vertical;min-height:96px}
 }
 
 /* ════════════════════════════════════════════════
-   NEW AESTHETIC — Blobs · Squiggles · Bold type
+   AESTHETIC — Jive/Goodmoods: stroke squiggles
 ════════════════════════════════════════════════ */
+:root{ --terracotta:#C8714F; --amber:#C49A3A; }
 
-/* Blob shapes — organic floating elements */
-.blob-shape{position:absolute;pointer-events:none;z-index:0;will-change:border-radius,transform}
-.blob-a{
-  width:520px;height:520px;top:-140px;right:-180px;
-  background:radial-gradient(ellipse at 40% 40%,rgba(212,184,150,.1) 0%,transparent 70%);
-  border-radius:60% 40% 55% 45%/55% 45% 55% 45%;
-  animation:blobMorph 18s ease-in-out infinite;
-}
-.blob-b{
-  width:340px;height:340px;bottom:20px;left:-110px;
-  background:radial-gradient(ellipse at 60% 60%,rgba(140,98,57,.13) 0%,transparent 70%);
-  border-radius:40% 60% 30% 70%/60% 40% 60% 40%;
-  animation:blobMorph 12s ease-in-out infinite reverse;
-}
-.blob-c{
-  width:200px;height:200px;top:45%;right:4%;
-  background:radial-gradient(ellipse,rgba(184,138,90,.08) 0%,transparent 70%);
-  border-radius:70% 30% 50% 50%/30% 70% 30% 70%;
-  animation:blobMorph 9s ease-in-out infinite 2s;
-}
-@keyframes blobMorph{
-  0%,100%{border-radius:60% 40% 55% 45%/55% 45% 55% 45%}
-  25%{border-radius:40% 60% 35% 65%/45% 55% 65% 35%}
-  50%{border-radius:55% 45% 70% 30%/65% 35% 45% 55%}
-  75%{border-radius:35% 65% 45% 55%/50% 50% 40% 60%}
-}
+/* Deco SVG shapes — absolutely positioned */
+.deco{position:absolute;pointer-events:none;z-index:0;overflow:visible}
+.deco-tr{top:-60px;right:-80px}
+.deco-tl{top:-60px;left:-80px}
+.deco-br{bottom:-60px;right:-80px}
+.deco-bl{bottom:-60px;left:-80px}
+.deco-mr{top:30%;right:-60px}
 
-/* Squiggle SVG decorator */
-.squig{display:block;overflow:visible;margin-top:10px}
-.squig-center{margin:10px auto 0}
+/* Sections that host decos need overflow:hidden */
+.services{position:relative;overflow:hidden}
+.about{position:relative;overflow:hidden}
+.proceso{position:relative;overflow:hidden}
 
-/* Hero updates */
-.hero-name{font-family:'Space Grotesk','Poppins',sans-serif;font-size:clamp(52px,7vw,96px);font-weight:800;line-height:1.02;letter-spacing:-2px;color:var(--ivory);margin:12px 0 10px}
-.hero-name em{font-style:italic;font-family:'Playfair Display',serif;color:var(--brown-lt);font-weight:700}
-.hero-role{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--brown-lt);margin-bottom:22px}
-.hero-desc{font-size:clamp(16px,1.7vw,19px);color:rgba(245,240,230,.78);line-height:1.75;margin-bottom:36px}
+/* ── Hero ─────────────────── */
+.hero-name{font-family:'Space Grotesk','Poppins',sans-serif;font-size:clamp(54px,8vw,108px);font-weight:800;line-height:.98;letter-spacing:-3px;color:var(--ivory);margin:10px 0 12px}
+.hero-name em{font-style:italic;font-family:'Playfair Display',serif;color:var(--brown-lt);font-weight:700;letter-spacing:-1px}
+.hero-role{font-size:12px;font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--brown-lt);margin-bottom:24px}
+.hero-desc{font-size:clamp(16px,1.8vw,20px);color:rgba(245,240,230,.78);line-height:1.75;margin-bottom:36px}
 .hero-desc strong{color:var(--ivory);font-weight:700}
 
-/* Section titles — bolder */
-.sec-title{font-family:'Space Grotesk','Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:800;line-height:1.1;letter-spacing:-1px;color:var(--ink);margin:12px 0 16px}
-.sec-title em{font-style:italic;font-family:'Playfair Display',serif;color:var(--brown)}
+/* ── Section titles ──────── */
+.sec-title{font-family:'Space Grotesk','Poppins',sans-serif;font-size:clamp(32px,4.5vw,58px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;color:var(--ink);margin:10px 0 14px}
+.sec-title em{font-style:italic;font-family:'Playfair Display',serif;color:var(--brown);font-weight:700}
 
-/* Service card subtle blob accent */
+/* ── Squiggle underline (section heads) ── */
+.squig{display:block;overflow:visible;margin-top:8px}
+.squig-center{margin:8px auto 0}
+.squig-left{margin:8px 0 0}
+
+/* ── Service cards ───────── */
 .serv-card{position:relative;overflow:hidden}
-.serv-card::before{content:'';position:absolute;width:140px;height:140px;top:-50px;right:-50px;border-radius:50%;background:rgba(212,184,150,.05);pointer-events:none}
 
-/* About section — bigger photo frame */
+/* ── About photo ─────────── */
 .about-photo{border-radius:140px 140px 40px 40px}
-
-/* Process step number — bold style */
-.paso-num{font-family:'Space Grotesk','Poppins',sans-serif;font-size:48px;font-weight:800;color:var(--brown);opacity:.25;line-height:1;margin-bottom:8px}
 
   </style>
 </head>
@@ -859,9 +843,21 @@ textarea.fc{resize:vertical;min-height:96px}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="blob-shape blob-a"></div>
-  <div class="blob-shape blob-b"></div>
-  <div class="blob-shape blob-c"></div>
+  <!-- Deco top-right: wave shape (sand tone) -->
+  <svg class="deco deco-tr" width="420" height="300" viewBox="0 0 420 300" fill="none" aria-hidden="true">
+    <path d="M20 240 C80 130,170 50,260 150 C350 250,380 100,420 60"
+          stroke="rgba(212,184,150,0.38)" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <!-- Deco bottom-left: N-shape (brown tone) -->
+  <svg class="deco deco-bl" width="300" height="280" viewBox="0 0 300 280" fill="none" aria-hidden="true">
+    <path d="M40 240 L40 50 C40 10,170 270,200 40 L280 240"
+          stroke="rgba(140,98,57,0.32)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <!-- Deco mid-right: S-curl (ivory) -->
+  <svg class="deco deco-mr" width="180" height="220" viewBox="0 0 180 220" fill="none" aria-hidden="true">
+    <path d="M140 30 C50 30,20 100,100 110 C180 120,160 190,70 200"
+          stroke="rgba(245,240,230,0.18)" stroke-width="44" stroke-linecap="round"/>
+  </svg>
   <div class="hero-ring hero-ring-1"></div>
   <div class="hero-ring hero-ring-2"></div>
   <div class="hero-ring hero-ring-3"></div>
@@ -1039,6 +1035,16 @@ textarea.fc{resize:vertical;min-height:96px}
 
 <!-- SERVICES -->
 <section class="services" id="servicios">
+  <!-- Deco top-right: terracotta triple wave -->
+  <svg class="deco deco-tr" width="380" height="260" viewBox="0 0 380 260" fill="none" aria-hidden="true">
+    <path d="M20 200 C80 100,160 40,240 140 C320 240,350 80,380 50"
+          stroke="var(--terracotta)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+  </svg>
+  <!-- Deco bottom-left: amber W-wave -->
+  <svg class="deco deco-bl" width="320" height="230" viewBox="0 0 320 230" fill="none" aria-hidden="true">
+    <path d="M20 30 C60 130,100 130,140 30 C180 -70,220 130,260 30 C300 -70,310 80,320 30"
+          stroke="var(--sand)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.65"/>
+  </svg>
   <div class="wrap">
     <div class="sec-head rv">
       <div class="sec-tag">Servicios</div>
@@ -1247,6 +1253,16 @@ textarea.fc{resize:vertical;min-height:96px}
 
 <!-- ABOUT STRIP -->
 <section class="about">
+  <!-- Deco: caramel N-shape top-left -->
+  <svg class="deco deco-tl" width="280" height="250" viewBox="0 0 280 250" fill="none" aria-hidden="true">
+    <path d="M40 220 L40 40 C40 10,160 240,180 40 L260 220"
+          stroke="var(--brown-lt)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.45"/>
+  </svg>
+  <!-- Deco: sand S-curl bottom-right -->
+  <svg class="deco deco-br" width="240" height="200" viewBox="0 0 240 200" fill="none" aria-hidden="true">
+    <path d="M200 30 C100 30,60 100,140 110 C220 120,200 170,80 180"
+          stroke="var(--sand)" stroke-width="42" stroke-linecap="round" stroke-opacity="0.5"/>
+  </svg>
   <div class="wrap">
     <div class="about-inner">
       <div class="about-photo-wrap rv-s">
